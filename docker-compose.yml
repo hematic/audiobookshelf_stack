@@ -10,7 +10,10 @@ services:
       - PUID=${PUID}
       - PGID=${PGID}
     volumes:
-      - /mnt/containers/audiobookshelf/config:/config
+      # ThinkCentre-local on purpose: the ABS SQLite DB on the NFS share made
+      # aggregate pages (users list, library stats) take 10-15s. Same lesson
+      # as pocket-id and immich's postgres: databases live on local disk.
+      - /home/docker-containers/audiobookshelf/config:/config
       - ${AUDIOBOOKS}/.metadata:/metadata
       - ${AUDIOBOOKS}:/ebooks
     logging:
